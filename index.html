@@ -1,0 +1,896 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=5.0"
+    />
+    <meta name="apple-mobile-web-app-capable" content="true" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+    <meta name="theme-color" content="#1e3c72" />
+    <title>JUPEB Foundation of Nursing (NSG 201) CBT</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+        color: #333;
+        min-height: 100vh;
+        padding: 10px;
+      }
+
+      body.dark-mode {
+        background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+      }
+
+      .container {
+        width: 100%;
+        max-width: 1200px;
+        background: white;
+        margin: 0 auto;
+        border-radius: 10px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        overflow: hidden;
+      }
+
+      body.dark-mode .container {
+        background: #1e1e1e;
+        color: #e0e0e0;
+      }
+
+      .header {
+        background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+        color: white;
+        padding: 20px 25px;
+        text-align: center;
+        border-bottom: 4px solid #14264f;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .header h1 {
+        font-size: 20px;
+        font-weight: 600;
+        flex: 1;
+      }
+
+      .header-tools {
+        display: flex;
+        gap: 15px;
+      }
+
+      .tool-btn {
+        background: rgba(255, 255, 255, 0.2);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        color: white;
+        padding: 8px 12px;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 12px;
+        transition: all 0.3s;
+      }
+
+      .tool-btn:hover {
+        background: rgba(255, 255, 255, 0.3);
+      }
+
+      .top-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px 20px;
+        background: #f5f5f5;
+        border-bottom: 1px solid #ddd;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      body.dark-mode .top-bar {
+        background: #2a2a2a;
+        border-bottom-color: #444;
+      }
+
+      .stats-bar {
+        display: flex;
+        gap: 20px;
+        font-size: 13px;
+        align-items: center;
+      }
+
+      .stat-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: white;
+        padding: 5px 12px;
+        border-radius: 4px;
+      }
+
+      body.dark-mode .stat-item {
+        background: #333;
+      }
+
+      .stat-label {
+        font-weight: 600;
+        color: #666;
+      }
+
+      .stat-value {
+        font-weight: bold;
+        color: #1e3c72;
+      }
+
+      .content-area {
+        padding: 30px;
+        min-height: 500px;
+      }
+
+      .question-section {
+        animation: fadeIn 0.3s ease;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .question-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 15px;
+      }
+
+      .question-number {
+        color: #1e3c72;
+        font-weight: bold;
+        font-size: 18px;
+      }
+
+      .question-text {
+        font-size: 17px;
+        color: #1a1a1a;
+        margin-bottom: 20px;
+        line-height: 1.7;
+        font-weight: 500;
+      }
+
+      body.dark-mode .question-text {
+        color: #e0e0e0;
+      }
+
+      .options {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin-bottom: 15px;
+      }
+
+      .option {
+        padding: 12px 15px;
+        border: 2px solid #ddd;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        background: white;
+        font-size: 15px;
+        display: flex;
+        align-items: center;
+        min-height: 44px;
+        -webkit-tap-highlight-color: transparent;
+        -webkit-user-select: none;
+        user-select: none;
+      }
+
+      body.dark-mode .option {
+        background: #2a2a2a;
+        border-color: #444;
+        color: #e0e0e0;
+      }
+
+      .option:hover {
+        border-color: #2a5298;
+        background: #f0f6ff;
+      }
+
+      .option input[type="radio"] {
+        margin-right: 12px;
+        cursor: pointer;
+      }
+
+      .option.selected {
+        border-color: #1e3c72;
+        background: #e8f0f8;
+        font-weight: 600;
+      }
+
+      .option.correct {
+        border-color: #27ae60;
+        background: #d5f4e6;
+      }
+
+      .option.incorrect {
+        border-color: #e74c3c;
+        background: #fadbd8;
+      }
+
+      .bottom-controls {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        padding-top: 15px;
+        flex-wrap: wrap;
+      }
+
+      .btn {
+        padding: 10px 20px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 13px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+        color: white;
+      }
+
+      .btn-primary:hover:not(:disabled) {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(30, 60, 114, 0.3);
+      }
+
+      .btn-secondary {
+        background: #f0f0f0;
+        color: #333;
+      }
+
+      body.dark-mode .btn-secondary {
+        background: #333;
+        color: #e0e0e0;
+      }
+
+      .btn:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+
+      .review-view,
+      .results-view {
+        display: none;
+      }
+
+      .review-view.active,
+      .results-view.active {
+        display: block;
+      }
+
+      .review-header {
+        background: #e8f0f8;
+        border-left: 5px solid #1e3c72;
+        padding: 20px;
+        margin-bottom: 30px;
+        border-radius: 6px;
+      }
+
+      body.dark-mode .review-header {
+        background: rgba(30, 60, 114, 0.2);
+      }
+
+      .review-header h2 {
+        color: #1e3c72;
+        margin-bottom: 10px;
+      }
+
+      .results-summary {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 15px;
+        margin-bottom: 30px;
+      }
+
+      .summary-card {
+        background: white;
+        border: 1px solid #ddd;
+        padding: 20px;
+        border-radius: 6px;
+        text-align: center;
+      }
+
+      body.dark-mode .summary-card {
+        background: #2a2a2a;
+        border-color: #444;
+      }
+
+      .summary-label {
+        font-size: 12px;
+        color: #666;
+        font-weight: 600;
+        margin-bottom: 8px;
+      }
+
+      .summary-value {
+        font-size: 28px;
+        font-weight: bold;
+        color: #1e3c72;
+      }
+
+      .summary-card.correct .summary-value {
+        color: #27ae60;
+      }
+
+      .summary-card.incorrect .summary-value {
+        color: #e74c3c;
+      }
+
+      .question-item {
+        background: #f9f9f9;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        padding: 20px;
+        margin-bottom: 15px;
+      }
+
+      body.dark-mode .question-item {
+        background: #2a2a2a;
+        border-color: #444;
+      }
+
+      .question-item-text {
+        margin-bottom: 10px;
+        font-weight: 600;
+        color: #1a1a1a;
+      }
+
+      body.dark-mode .question-item-text {
+        color: #e0e0e0;
+      }
+
+      .question-item-answer {
+        margin-top: 8px;
+        font-size: 14px;
+      }
+
+      .your-answer {
+        color: #e74c3c;
+        font-weight: 600;
+      }
+
+      .correct-answer {
+        color: #27ae60;
+        font-weight: 600;
+      }
+
+      .score-display {
+        text-align: center;
+        margin-bottom: 30px;
+      }
+
+      .score-percentage {
+        font-size: 48px;
+        font-weight: bold;
+        color: #1e3c72;
+      }
+
+      .score-text {
+        font-size: 18px;
+        color: #666;
+        margin-top: 10px;
+      }
+
+      @media (max-width: 767px) {
+        .header {
+          flex-direction: column;
+          gap: 15px;
+        }
+
+        .header h1 {
+          font-size: 16px;
+        }
+
+        .content-area {
+          padding: 20px;
+        }
+
+        .top-bar {
+          flex-direction: column;
+        }
+
+        .stats-bar {
+          flex-direction: column;
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <h1>NSG 201 — Foundation of Nursing (Exam)</h1>
+        <div class="header-tools">
+          <button class="tool-btn" id="exportBtn">Export</button>
+          <button class="tool-btn" id="clearBtn">Clear</button>
+        </div>
+      </div>
+
+      <div class="top-bar">
+        <div class="stats-bar">
+          <div class="stat-item">
+            <span class="stat-label">Question:</span>
+            <span class="stat-value" id="questionCounter">1 / 150</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Answered:</span>
+            <span class="stat-value" id="answeredCounter">0</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="content-area">
+        <!-- Question View -->
+        <div id="questionView" class="question-section active">
+          <div class="question-header">
+            <div class="question-number" id="qNum">Question 1</div>
+          </div>
+          <div class="question-text" id="qText"></div>
+          <div class="options" id="optionsContainer"></div>
+          <div class="bottom-controls">
+            <button class="btn btn-secondary" id="prevBtn" disabled>← Previous</button>
+            <button class="btn btn-primary" id="nextBtn">Next →</button>
+          </div>
+        </div>
+
+        <!-- Results View -->
+        <div id="resultsView" class="results-view">
+          <div class="review-header">
+            <h2>Exam Results</h2>
+            <p id="resultMessage"></p>
+          </div>
+
+          <div class="score-display">
+            <div class="score-percentage" id="scorePercentage">0%</div>
+            <div class="score-text" id="scoreText">Score</div>
+          </div>
+
+          <div class="results-summary" id="resultsSummary"></div>
+
+          <div id="resultsDetail"></div>
+
+          <div class="bottom-controls">
+            <button class="btn btn-secondary" id="reviewBtn">Review All Answers</button>
+            <button class="btn btn-primary" id="restartBtn">Restart Exam</button>
+          </div>
+        </div>
+
+        <!-- Review View -->
+        <div id="reviewView" class="review-view">
+          <div class="review-header">
+            <h2>Review Your Answers</h2>
+          </div>
+          <div id="reviewList"></div>
+          <div class="bottom-controls">
+            <button class="btn btn-secondary" id="backBtn">← Back</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const questions = [
+        // HISTORICAL DEVELOPMENT (Q1-25)
+        {id:1, q:"The study of history is important to nursing because it primarily:", opts:["A. Focuses on past failures","B. Provides foundation for present and future practice","C. Emphasizes memorization of dates","D. Eliminates modern nursing theories"], answer:"B"},
+        {id:2, q:"In early history, nursing was mainly regarded as:", opts:["A. A professional discipline","B. A hospital-based occupation","C. A form of community service","D. A political role"], answer:"C"},
+        {id:3, q:"Nursing in ancient cultures was closely linked with:", opts:["A. Science and technology","B. Religion and myths","C. Government administration","D. Formal education"], answer:"B"},
+        {id:4, q:"During ancient times, nurses were considered inferior mainly because:", opts:["A. They lacked compassion","B. They worked under priests and physicians","C. They were mostly men","D. They avoided midwifery"], answer:"B"},
+        {id:5, q:"Which role did nurses traditionally perform even without physician control?", opts:["A. Surgery","B. Diagnosis","C. Midwifery","D. Pharmacy"], answer:"C"},
+        {id:6, q:"The Order of Deaconesses mainly focused on:", opts:["A. Political reforms","B. Military nursing","C. Social and charitable care","D. Hospital administration"], answer:"C"},
+        {id:7, q:"Which of the following was NOT a goal of the Order of Deaconesses?", opts:["A. Feeding the hungry","B. Visiting the imprisoned","C. Conducting research","D. Caring for the sick"], answer:"C"},
+        {id:8, q:"Christianity influenced nursing by:", opts:["A. Limiting women's roles","B. Reducing compassion","C. Elevating respect for nursing","D. Discouraging caregiving"], answer:"C"},
+        {id:9, q:"Women entered nursing significantly around AD 300 due to:", opts:["A. Wars","B. Improved social position of women","C. Colonial rule","D. Industrialization"], answer:"B"},
+        {id:10, q:"The Benedictine Order contributed to nursing by:", opts:["A. Excluding women","B. Increasing female participation","C. Eliminating hospitals","D. Promoting military care only"], answer:"B"},
+        {id:11, q:"The Crusades influenced nursing by:", opts:["A. Reducing hospitals","B. Encouraging home care","C. Stimulating military nursing orders","D. Ending religious nursing"], answer:"C"},
+        {id:12, q:"After the Crusades, urbanization led to:", opts:["A. Reduced health problems","B. Improved sanitation","C. Increased health challenges","D. Decline in nursing demand"], answer:"C"},
+        {id:13, q:"The Sisters of Charity were founded in:", opts:["A. AD 1200","B. AD 1500","C. AD 1633","D. AD 1809"], answer:"C"},
+        {id:14, q:"The first supervisor of the Sisters of Charity was:", opts:["A. Florence Nightingale","B. Mary Slessor","C. Louise de Gras","D. Clara Barton"], answer:"C"},
+        {id:15, q:"The Sisters of Charity were also known as visiting nurses because they:", opts:["A. Travelled abroad","B. Cared for patients in homes","C. Worked only in prisons","D. Avoided hospitals"], answer:"B"},
+        {id:16, q:"Nursing in 18th-century UK hospitals was characterized by:", opts:["A. High literacy","B. Strong leadership","C. Low social status of nurses","D. University education"], answer:"C"},
+        {id:17, q:"Florence Nightingale reduced mortality at Scutari from 42.7% to:", opts:["A. 20%","B. 10%","C. 5%","D. 2.2%"], answer:"D"},
+        {id:18, q:"Florence Nightingale earned the title Lady with the Lamp because of her:", opts:["A. Teaching skills","B. Night ward rounds","C. Research work","D. Political activism"], answer:"B"},
+        {id:19, q:"Before Nightingale, nursing care was mainly provided by:", opts:["A. Trained professionals","B. University graduates","C. Paupers and drunkards","D. Physicians"], answer:"C"},
+        {id:20, q:"Florence Nightingale's definition of nursing focused on:", opts:["A. Cure of disease","B. Charge of somebody's health","C. Prescribing drugs","D. Performing surgery"], answer:"B"},
+        {id:21, q:"Nightingale believed nursing actions should be based on:", opts:["A. Compassion alone","B. Observation and experience","C. Religious rituals only","D. Physician instruction"], answer:"B"},
+        {id:22, q:"The first organized nursing training school was established in:", opts:["A. 1850","B. 1860","C. 1870","D. 1900"], answer:"C"},
+        {id:23, q:"Nightingale's training school was located at:", opts:["A. Johns Hopkins Hospital","B. Columbia University","C. St. Thomas' Hospital, London","D. Scutari Hospital"], answer:"C"},
+        {id:24, q:"Organized nursing began in the:", opts:["A. 1700s","B. Early 1800s","C. Mid-1800s","D. Late 1900s"], answer:"C"},
+        {id:25, q:"Which combination influenced Nightingale's reforms most?", opts:["A. Politics, law, economics","B. Religion, science, society","C. War, culture, trade","D. Education, medicine, art"], answer:"B"},
+
+        // USA & NIGERIA HISTORY (Q26-55)
+        {id:26, q:"The event that stimulated nursing growth in the USA was the:", opts:["A. World War I","B. Civil War","C. Industrial Revolution","D. Gold Rush"], answer:"B"},
+        {id:27, q:"The founder of the American Red Cross was:", opts:["A. Dorothea Dix","B. Mary Bickerdyke","C. Harriet Tubman","D. Clara Barton"], answer:"D"},
+        {id:28, q:"Clara Barton's role during the Civil War included:", opts:["A. Hospital construction","B. Battlefield nursing care","C. Political leadership","D. University teaching"], answer:"B"},
+        {id:29, q:"The American Red Cross was ratified in:", opts:["A. 1870","B. 1875","C. 1882","D. 1890"], answer:"C"},
+        {id:30, q:"Dorothea Dix served as:", opts:["A. Army physician","B. Superintendent of female nurses","C. Hospital cleaner","D. Red Cross treasurer"], answer:"B"},
+        {id:31, q:"Isabel Hampton Robb helped establish the:", opts:["A. WHO","B. ICN","C. American Nurses Association","D. Nursing Council of Nigeria"], answer:"C"},
+        {id:32, q:"The Goldmark Report focused on:", opts:["A. Hospital funding","B. Nursing ethics","C. Nursing education reform","D. Midwifery training"], answer:"C"},
+        {id:33, q:"Mary Adelaide Nutting became the first nursing professor at:", opts:["A. Harvard University","B. Johns Hopkins","C. Columbia University","D. Yale University"], answer:"C"},
+        {id:34, q:"The Lysaught Report emphasized:", opts:["A. Elimination of nurses","B. Clarification of nursing roles","C. Closure of universities","D. Removal of ethics codes"], answer:"B"},
+        {id:35, q:"The first ANA Code of Ethics was proposed in:", opts:["A. 1900","B. 1911","C. 1926","D. 1952"], answer:"C"},
+        {id:36, q:"Traditionally in Nigeria, care of the sick was done by:", opts:["A. Physicians","B. Government nurses","C. Family members","D. Missionaries"], answer:"C"},
+        {id:37, q:"The European concept of nursing was introduced mainly by:", opts:["A. Traders","B. Missionaries","C. Soldiers","D. Politicians"], answer:"B"},
+        {id:38, q:"Missionary objectives in Nigeria included all EXCEPT:", opts:["A. Evangelism","B. Education","C. Health care","D. Industrialization"], answer:"D"},
+        {id:39, q:"Early missionary nursing training was characterized by:", opts:["A. University curriculum","B. Task-oriented skills training","C. Research focus","D. Central certification"], answer:"B"},
+        {id:40, q:"Mary Slessor worked mainly in:", opts:["A. Abeokuta","B. Ibadan","C. Calabar","D. Kaduna"], answer:"C"},
+        {id:41, q:"Colonial health services in Nigeria were:", opts:["A. Equal for all","B. Integrated","C. Separate for Europeans and Africans","D. Mission-only"], answer:"C"},
+        {id:42, q:"Locally trained nurses during colonial rule were called:", opts:["A. Intern nurses","B. Probation nurses","C. Student nurses","D. Graduate nurses"], answer:"B"},
+        {id:43, q:"After WWII, Nigerian nurses trained abroad mainly in:", opts:["A. USA","B. France","C. UK","D. Germany"], answer:"C"},
+        {id:44, q:"The first Nursing Council in Nigeria was inaugurated in:", opts:["A. 1945","B. 1947","C. 1949","D. 1952"], answer:"B"},
+        {id:45, q:"Schools of Nursing were established in regional capitals due to the:", opts:["A. Lyttleton Constitution","B. Richards Constitution","C. Macpherson Constitution","D. Independence Act"], answer:"B"},
+        {id:46, q:"The School of Nursing at UCH Ibadan was established in:", opts:["A. 1949","B. 1950","C. 1952","D. 1960"], answer:"C"},
+        {id:47, q:"University nursing education in Nigeria began with graduates from:", opts:["A. Harvard","B. Oxford","C. McGill University","D. Columbia University"], answer:"C"},
+        {id:48, q:"The first Nigerian university to start a nursing degree was:", opts:["A. University of Lagos","B. University of Ibadan","C. University of Ife","D. Ahmadu Bello University"], answer:"B"},
+        {id:49, q:"Globalization of nursing is enhanced mainly through:", opts:["A. Isolation","B. Communication and research","C. Colonial rule","D. Religion alone"], answer:"B"},
+        {id:50, q:"ICN stands for:", opts:["A. International Council of Nurses","B. International College of Nursing","C. Integrated Council of Nurses","D. International Committee of Nursing"], answer:"A"},
+        {id:51, q:"The ICN Pillars include all EXCEPT:", opts:["A. Professional practice","B. Regulation","C. Socio-economic welfare","D. Political governance"], answer:"D"},
+        {id:52, q:"ICNP means:", opts:["A. International Code of Nursing Practice","B. International Classification for Nursing Practice","C. Integrated Care Nursing Policy","D. International Clinical Nursing Program"], answer:"B"},
+        {id:53, q:"WACN is affiliated with:", opts:["A. WHO","B. ICN","C. WAHO","D. ANA"], answer:"B"},
+        {id:54, q:"The WHO defines nursing as a profession that requires:", opts:["A. Academic knowledge only","B. Knowledge, values, skills, and attitudes","C. Physical strength only","D. Experience only"], answer:"B"},
+        {id:55, q:"Professional nursing practice is guided by:", opts:["A. Hospital policies alone","B. Code of Ethics and Standards of Practice","C. Physician orders only","D. Government laws alone"], answer:"B"},
+
+        // ASSESSMENT & EXAMINATION (Q56-85)
+        {id:56, q:"Assessment is a major component of:", opts:["A. Diagnosis only","B. Nursing care","C. Treatment only","D. Research"], answer:"B"},
+        {id:57, q:"Diagnosis should precede treatment whenever possible because:", opts:["A. It saves time","B. It ensures accuracy","C. It reduces cost","D. It avoids ethics"], answer:"B"},
+        {id:58, q:"Assessment is the first phase of the:", opts:["A. Medical process","B. Nursing process","C. Research process","D. Legal process"], answer:"B"},
+        {id:59, q:"Which assessment provides baseline data?", opts:["A. Ongoing","B. Focused","C. Comprehensive","D. Emergency"], answer:"C"},
+        {id:60, q:"Focused assessment is most useful in:", opts:["A. Long-term wards","B. Emergency units","C. Community homes","D. Rehabilitation centers"], answer:"B"},
+        {id:61, q:"Objective data are also known as:", opts:["A. Symptoms","B. Feelings","C. Signs","D. Beliefs"], answer:"C"},
+        {id:62, q:"Subjective data are best obtained through:", opts:["A. Observation","B. Interview","C. Palpation","D. Percussion"], answer:"B"},
+        {id:63, q:"The most frequently used examination technique is:", opts:["A. Percussion","B. Auscultation","C. Inspection","D. Palpation"], answer:"C"},
+        {id:64, q:"The least used technique by nurses is:", opts:["A. Inspection","B. Palpation","C. Percussion","D. Interview"], answer:"C"},
+        {id:65, q:"Rebound tenderness is detected using:", opts:["A. Light palpation","B. Deep palpation","C. Auscultation","D. Inspection"], answer:"B"},
+        {id:66, q:"History taking should include all EXCEPT:", opts:["A. Chief complaint","B. Personal habits","C. Family history","D. Future predictions"], answer:"D"},
+        {id:67, q:"The patient's chief complaint should be recorded in:", opts:["A. Nurse's own words","B. Patient's exact words","C. Medical terminology only","D. Abbreviated form"], answer:"B"},
+        {id:68, q:"Physical examination should be conducted in an environment that is:", opts:["A. Brightly lit","B. Quiet, warm, and private","C. Cold and sterile only","D. Public for learning"], answer:"B"},
+        {id:69, q:"Before palpation, the nurse should first:", opts:["A. Warn the patient","B. Apply pressure immediately","C. Warm hands","D. Verify vital signs"], answer:"C"},
+        {id:70, q:"Percussion is useful for detecting:", opts:["A. Muscle tone","B. Body temperature","C. Organ density and air-filled spaces","D. Heart rate"], answer:"C"},
+        {id:71, q:"Auscultation is best performed using:", opts:["A. Stethoscope","B. Palpating hands","C. Visual inspection","D. Percussion hammer"], answer:"A"},
+        {id:72, q:"During history taking, the nurse should avoid:", opts:["A. Open-ended questions","B. Leading questions","C. Clarifying statements","D. Active listening"], answer:"B"},
+        {id:73, q:"Non-verbal communication during assessment includes:", opts:["A. Words spoken only","B. Facial expressions and posture","C. Medical jargon","D. Written reports only"], answer:"B"},
+        {id:74, q:"Vital signs assessment should include:", opts:["A. Blood pressure only","B. Temperature, pulse, respirations, BP","C. Weight only","D. Mental status only"], answer:"B"},
+        {id:75, q:"Normal adult body temperature range is:", opts:["A. 35°C–37.5°C","B. 36.5°C–37.5°C","C. 37°C–38°C","D. 38°C–39°C"], answer:"B"},
+        {id:76, q:"Normal adult pulse rate is:", opts:["A. 40-60 bpm","B. 60-100 bpm","C. 100-120 bpm","D. 120-140 bpm"], answer:"B"},
+        {id:77, q:"Normal adult respiratory rate is:", opts:["A. 8-12 breaths/min","B. 12-20 breaths/min","C. 20-30 breaths/min","D. 30-40 breaths/min"], answer:"B"},
+        {id:78, q:"Tachycardia is defined as heart rate above:", opts:["A. 60 bpm","B. 80 bpm","C. 100 bpm","D. 120 bpm"], answer:"C"},
+        {id:79, q:"Tachypnea is defined as respiratory rate above:", opts:["A. 15 breaths/min","B. 20 breaths/min","C. 25 breaths/min","D. 30 breaths/min"], answer:"B"},
+        {id:80, q:"Fever is defined as body temperature above:", opts:["A. 37.0°C","B. 37.5°C","C. 38.0°C","D. 39.0°C"], answer:"C"},
+        {id:81, q:"Documentation of nursing assessment should be:", opts:["A. Vague and general","B. Accurate, complete, and timely","C. Subjective interpretations only","D. Verbal only"], answer:"B"},
+        {id:82, q:"Charting should include all EXCEPT:", opts:["A. Objective findings","B. Patient's complaints","C. Nurse's assumptions","D. Time of assessment"], answer:"C"},
+        {id:83, q:"The term SOAP notes stands for:", opts:["A. Simple, Objective, Analysis, Procedure","B. Subjective, Objective, Assessment, Plan","C. Signs, Observations, Actions, Patients","D. Symptoms, Operations, Analysis, Process"], answer:"B"},
+        {id:84, q:"When documenting, the nurse should use:", opts:["A. Pencil for easy erasing","B. Pen with black or blue ink","C. Highlighter markers","D. Correction fluid"], answer:"B"},
+        {id:85, q:"Assessment findings should be communicated to:", opts:["A. Nurse only","B. Healthcare team members","C. Family only","D. No one"], answer:"B"},
+
+        // HEALTH, ILLNESS & WELLNESS (Q86-115)
+        {id:86, q:"WHO defines health as:", opts:["A. Absence of disease","B. Physical fitness only","C. Complete physical, mental and social well-being","D. Ability to work"], answer:"C"},
+        {id:87, q:"Health is best described as:", opts:["A. Static","B. Absolute","C. Dynamic","D. Fixed"], answer:"C"},
+        {id:88, q:"Holism views the person as:", opts:["A. Separate systems","B. Sum of parts","C. Integrated whole","D. Biological unit"], answer:"C"},
+        {id:89, q:"Wellness is best described as:", opts:["A. Cure of disease","B. State of well-being","C. Absence of illness","D. Hospitalization"], answer:"B"},
+        {id:90, q:"Which is NOT a dimension of wellness?", opts:["A. Physical","B. Emotional","C. Spiritual","D. Mechanical"], answer:"D"},
+        {id:91, q:"Illness differs from disease because illness is:", opts:["A. Always pathological","B. Objective only","C. Subjective experience","D. Always visible"], answer:"C"},
+        {id:92, q:"A person can have disease without feeling ill because:", opts:["A. Disease may be asymptomatic","B. Illness is genetic","C. Nurses hide symptoms","D. Disease is emotional"], answer:"A"},
+        {id:93, q:"A sudden short-term illness is termed:", opts:["A. Chronic","B. Terminal","C. Acute","D. Idiopathic"], answer:"C"},
+        {id:94, q:"Hypertension leading to heart failure is an example of:", opts:["A. Primary illness","B. Acute illness","C. Secondary illness","D. Congenital illness"], answer:"C"},
+        {id:95, q:"A disease with unknown cause is called:", opts:["A. Hereditary","B. Congenital","C. Idiopathic","D. Chronic"], answer:"C"},
+        {id:96, q:"The primary cause of disease is called:", opts:["A. Predisposing factor","B. Etiology","C. Pathology","D. Manifestation"], answer:"B"},
+        {id:97, q:"Factors that make a person susceptible to disease are:", opts:["A. Causative agents only","B. Predisposing factors","C. Environmental factors only","D. Infectious agents"], answer:"B"},
+        {id:98, q:"The period when disease develops but shows no symptoms is:", opts:["A. Incubation period","B. Latent period","C. Clinical period","D. Recovery period"], answer:"A"},
+        {id:99, q:"Signs and symptoms appear during the:", opts:["A. Incubation period","B. Latent period","C. Clinical period","D. Convalescence period"], answer:"C"},
+        {id:100, q:"Recovery and return to normal function is called:", opts:["A. Incubation","B. Convalescence","C. Pathogenesis","D. Prognosis"], answer:"B"},
+        {id:101, q:"The expected course of a disease is its:", opts:["A. Etiology","B. Prognosis","C. Diagnosis","D. Pathology"], answer:"B"},
+        {id:102, q:"Illness behavior refers to:", opts:["A. Medical diagnosis","B. How person responds to symptoms","C. Hospital procedures only","D. Doctor's recommendations"], answer:"B"},
+        {id:103, q:"Health promotion aims to:", opts:["A. Cure disease only","B. Increase level of wellness","C. Prevent hospitalization","D. Reduce costs only"], answer:"B"},
+        {id:104, q:"Disease prevention can be primary, secondary, or:", opts:["A. Tertiary","B. Quaternary","C. Temporary","D. Experimental"], answer:"A"},
+        {id:105, q:"Primary prevention includes:", opts:["A. Health education and immunization","B. Early diagnosis","C. Rehabilitation","D. Surgery"], answer:"A"},
+        {id:106, q:"Secondary prevention focuses on:", opts:["A. Health promotion","B. Early detection and treatment","C. Rehabilitation","D. Cure only"], answer:"B"},
+        {id:107, q:"Tertiary prevention aims at:", opts:["A. Health education","B. Screening programs","C. Rehabilitation and preventing complications","D. Vaccination"], answer:"C"},
+        {id:108, q:"Nurses play a major role in:", opts:["A. All three levels of prevention","B. Treatment only","C. Hospitalization only","D. Medication only"], answer:"A"},
+        {id:109, q:"Compliance refers to:", opts:["A. Following medical advice","B. Hospital policies only","C. Legal requirements","D. Financial transactions"], answer:"A"},
+        {id:110, q:"Non-compliance can result from:", opts:["A. Cost, side effects, lack of understanding","B. Hospital policies only","C. Nurse errors only","D. Patient age only"], answer:"A"},
+        {id:111, q:"Adaptation to illness involves:", opts:["A. Denial only","B. Psychological and physiological changes","C. Anger only","D. Acceptance only"], answer:"B"},
+        {id:112, q:"Stress in illness is primarily related to:", opts:["A. Hospital location","B. Fear, uncertainty, loss of control","C. Bed type","D. Visiting hours"], answer:"B"},
+        {id:113, q:"Coping mechanisms help patients:", opts:["A. Avoid reality","B. Adjust to stress and maintain well-being","C. Escape situations","D. Accept all pain"], answer:"B"},
+        {id:114, q:"The health belief model suggests people take health action based on:", opts:["A. Doctor's orders only","B. Perceived susceptibility, severity, benefits","C. Age only","D. Gender only"], answer:"B"},
+        {id:115, q:"Health literacy refers to:", opts:["A. Reading medical journals only","B. Ability to understand health information","C. Hospital experience only","D. Medical degree"], answer:"B"},
+
+        // VITAL SIGNS & BLOOD PRESSURE (Q116-150)
+        {id:116, q:"Blood pressure is measured using a:", opts:["A. Thermometer","B. Stethoscope","C. Sphygmomanometer","D. Spirometer"], answer:"C"},
+        {id:117, q:"Blood pressure is a product of:", opts:["A. Heart rate × volume","B. Cardiac output × Total Peripheral Resistance","C. Volume × resistance","D. Pulse × rhythm"], answer:"B"},
+        {id:118, q:"Systolic pressure occurs during:", opts:["A. Ventricular relaxation","B. Ventricular contraction","C. Atrial filling","D. Diastole"], answer:"B"},
+        {id:119, q:"Diastolic pressure occurs during:", opts:["A. Ventricular contraction","B. Atrial contraction","C. Ventricular relaxation","D. Systole"], answer:"C"},
+        {id:120, q:"The difference between systolic and diastolic pressure is called:", opts:["A. Mean arterial pressure","B. Cardiac output","C. Pulse pressure","D. Blood volume"], answer:"C"},
+        {id:121, q:"Normal BP range according to WHO includes:", opts:["A. 60/40 – 120/80","B. 90/60 – 140/95","C. 100/70 – 160/100","D. 80/50 – 130/90"], answer:"B"},
+        {id:122, q:"Hypertension is defined as BP consistently above:", opts:["A. 120/80 mmHg","B. 130/80 mmHg","C. 140/90 mmHg","D. 160/100 mmHg"], answer:"C"},
+        {id:123, q:"Hypotension is defined as BP below:", opts:["A. 90/60 mmHg","B. 100/70 mmHg","C. 110/70 mmHg","D. 120/80 mmHg"], answer:"A"},
+        {id:124, q:"Increased blood viscosity leads to:", opts:["A. Decreased BP","B. Normal BP","C. Increased BP","D. No effect"], answer:"C"},
+        {id:125, q:"Which mechanism lowers BP when stimulated?", opts:["A. Sympathetic","B. Renin-angiotensin","C. Parasympathetic","D. Adrenal"], answer:"C"},
+        {id:126, q:"Baroreceptors are found in the:", opts:["A. Liver","B. Kidney","C. Aorta and carotids","D. Lungs"], answer:"C"},
+        {id:127, q:"BP is usually lowest:", opts:["A. Afternoon","B. Evening","C. Early morning","D. Midnight"], answer:"C"},
+        {id:128, q:"Obesity affects BP mainly due to:", opts:["A. Reduced blood volume","B. Increased vascular resistance","C. Hormonal loss","D. Muscle wasting"], answer:"B"},
+        {id:129, q:"BP measurement should use an appropriate cuff size because:", opts:["A. It's a preference","B. Inaccurate sizing causes falsely high/low readings","C. It saves time","D. Equipment requirement only"], answer:"B"},
+        {id:130, q:"The patient should be relaxed and seated for __ minutes before BP measurement:", opts:["A. 1-2","B. 3-5","C. 10-15","D. 20-30"], answer:"B"},
+        {id:131, q:"BP measurement should be taken in:", opts:["A. The leg only","B. The arm at heart level","C. Standing position only","D. While walking"], answer:"B"},
+        {id:132, q:"Multiple BP readings should be taken because:", opts:["A. One reading is not reliable","B. BP varies throughout the day","C. Establish baseline and detect patterns","D. All of the above"], answer:"D"},
+        {id:133, q:"Factors that increase BP include:", opts:["A. Exercise, stress, caffeine","B. Rest and relaxation","C. Medications only","D. Sleep"], answer:"A"},
+        {id:134, q:"Chronic hypertension can lead to:", opts:["A. Cardiac hypertrophy","B. Stroke and kidney disease","C. Coronary artery disease","D. All of the above"], answer:"D"},
+        {id:135, q:"The pulse rate and BP are related because:", opts:["A. They measure the same thing","B. Cardiac output determines BP","C. They are independent","D. Pulse determines blood vessel size"], answer:"B"},
+        {id:136, q:"Orthostatic hypotension refers to:", opts:["A. High BP while lying","B. Drop in BP upon standing","C. Low BP while seated","D. Elevated diastolic only"], answer:"B"},
+        {id:137, q:"White coat hypertension is caused by:", opts:["A. Physical illness","B. Anxiety in clinical settings","C. High sodium intake","D. Medication side effects"], answer:"B"},
+        {id:138, q:"ACE inhibitors work by:", opts:["A. Increasing heart rate","B. Blocking renin-angiotensin system","C. Increasing blood volume","D. Dilating arteries only"], answer:"B"},
+        {id:139, q:"Diuretics reduce BP by:", opts:["A. Increasing heart contractions","B. Reducing blood volume and sodium","C. Increasing vessel elasticity","D. Blocking nerve impulses"], answer:"B"},
+        {id:140, q:"Non-pharmacological management of hypertension includes:", opts:["A. Exercise and dietary changes","B. Stress management","C. Weight reduction","D. All of the above"], answer:"D"},
+        {id:141, q:"Salt (sodium) restriction helps hypertension because:", opts:["A. Salt increases blood volume","B. Salt retains water and increases BP","C. Salt blocks medications","D. Salt has no effect"], answer:"B"},
+        {id:142, q:"Regular aerobic exercise reduces BP by:", opts:["A. Increasing heart rate only","B. Improving vessel elasticity","C. Reducing peripheral resistance","D. B and C"], answer:"D"},
+        {id:143, q:"Stress reduction techniques for BP control include:", opts:["A. Meditation and yoga","B. Deep breathing","C. Progressive muscle relaxation","D. All of the above"], answer:"D"},
+        {id:144, q:"Alcohol consumption affects BP by:", opts:["A. Lowering it only","B. Having no effect","C. Increasing it (especially with heavy use)","D. Depending on color"], answer:"C"},
+        {id:145, q:"Smoking increases BP because:", opts:["A. Nicotine constricts blood vessels","B. Nicotine increases heart rate","C. Smoking increases adrenaline","D. All of the above"], answer:"D"},
+        {id:146, q:"The renin-angiotensin-aldosterone system regulates:", opts:["A. Heart rate only","B. Blood volume and BP","C. Respiratory rate","D. Temperature"], answer:"B"},
+        {id:147, q:"Abnormal BP readings should be:", opts:["A. Ignored","B. Documented only","C. Reported immediately","D. Verified and reported"], answer:"D"},
+        {id:148, q:"Home BP monitoring helps because:", opts:["A. Eliminates white coat effect","B. Provides trend data","C. Improves patient compliance","D. All of the above"], answer:"D"},
+        {id:149, q:"Emergency hypertension (>180/120) requires:", opts:["A. Routine follow-up","B. Immediate medical attention","C. Just home monitoring","D. No intervention"], answer:"B"},
+        {id:150, q:"The nurse's role in BP management includes:", opts:["A. Assessment and monitoring","B. Patient education","C. Medication administration","D. All of the above"], answer:"D"}
+      ];
+
+      const KEY = "nsg201_exam_v2";
+      let currentIndex = 0;
+      let userAnswers = {};
+
+      // Load saved answers
+      function loadAnswers() {
+        const saved = localStorage.getItem(KEY);
+        if (saved) {
+          try {
+            userAnswers = JSON.parse(saved);
+          } catch (e) {
+            userAnswers = {};
+          }
+        }
+      }
+
+      // Save answers
+      function saveAnswers() {
+        localStorage.setItem(KEY, JSON.stringify(userAnswers));
+      }
+
+      // Render question
+      function renderQuestion() {
+        const q = questions[currentIndex];
+        document.getElementById("questionView").classList.add("active");
+        document.getElementById("resultsView").classList.remove("active");
+        document.getElementById("reviewView").classList.remove("active");
+
+        document.getElementById("qNum").textContent = `Question ${q.id}`;
+        document.getElementById("qText").textContent = q.q;
+        document.getElementById("questionCounter").textContent = `${currentIndex + 1} / ${questions.length}`;
+        document.getElementById("answeredCounter").textContent = Object.keys(userAnswers).length;
+
+        const container = document.getElementById("optionsContainer");
+        container.innerHTML = "";
+
+        q.opts.forEach((opt, idx) => {
+          const optDiv = document.createElement("div");
+          const letter = String.fromCharCode(65 + idx);
+          const isSelected = userAnswers[q.id] === letter;
+          optDiv.className = "option" + (isSelected ? " selected" : "");
+
+          const radio = document.createElement("input");
+          radio.type = "radio";
+          radio.name = `q${q.id}`;
+          radio.value = letter;
+          radio.checked = isSelected;
+          radio.addEventListener("change", () => {
+            userAnswers[q.id] = letter;
+            saveAnswers();
+            document.querySelectorAll(`[name="q${q.id}"]`).forEach((r) => {
+              r.parentElement.classList.toggle("selected", r.checked);
+            });
+            document.getElementById("answeredCounter").textContent = Object.keys(userAnswers).length;
+          });
+
+          optDiv.appendChild(radio);
+          optDiv.appendChild(document.createTextNode(" " + opt));
+          container.appendChild(optDiv);
+        });
+
+        document.getElementById("prevBtn").disabled = currentIndex === 0;
+        document.getElementById("nextBtn").textContent = currentIndex === questions.length - 1 ? "Submit →" : "Next →";
+      }
+
+      // Calculate results
+      function calculateResults() {
+        let correct = 0;
+        questions.forEach((q) => {
+          if (userAnswers[q.id] === q.answer) {
+            correct++;
+          }
+        });
+        const percentage = Math.round((correct / questions.length) * 100);
+        return { correct, total: questions.length, percentage };
+      }
+
+      // Render results
+      function renderResults() {
+        document.getElementById("questionView").classList.remove("active");
+        document.getElementById("resultsView").classList.add("active");
+        document.getElementById("reviewView").classList.remove("active");
+
+        const results = calculateResults();
+        const percentage = results.percentage;
+        let message = "";
+
+        if (percentage >= 80) message = "Excellent performance!";
+        else if (percentage >= 70) message = "Good work! Keep studying.";
+        else if (percentage >= 60) message = "Satisfactory. Review weak areas.";
+        else message = "More study needed. Review all topics.";
+
+        document.getElementById("resultMessage").textContent = message;
+        document.getElementById("scorePercentage").textContent = percentage + "%";
+        document.getElementById("scoreText").textContent = `You scored ${results.correct} out of ${results.total}`;
+
+        const summaryHTML = `
+          <div class="summary-card correct">
+            <div class="summary-label">Correct</div>
+            <div class="summary-value">${results.correct}</div>
+          </div>
+          <div class="summary-card incorrect">
+            <div class="summary-label">Incorrect</div>
+            <div class="summary-value">${results.total - results.correct}</div>
+          </div>
+          <div class="summary-card">
+            <div class="summary-label">Score</div>
+            <div class="summary-value">${percentage}%</div>
+          </div>
+        `;
+        document.getElementById("resultsSummary").innerHTML = summaryHTML;
+
+        let detailHTML = "<h3 style='margin-bottom: 20px; color: #1e3c72;'>Answer Review</h3>";
+        questions.forEach((q) => {
+          const userAnswer = userAnswers[q.id];
+          const isCorrect = userAnswer === q.answer;
+
+          detailHTML += `
+            <div class="question-item" style="border-left: 5px solid ${isCorrect ? "#27ae60" : "#e74c3c"}">
+              <div class="question-item-text">Q${q.id}. ${q.q}</div>
+              <div class="question-item-answer">
+                <div class="your-answer">Your answer: ${userAnswer ? userAnswer : "(Not answered)"}</div>
+                <div class="correct-answer">Correct answer: ${q.answer}</div>
+              </div>
+            </div>
+          `;
+        });
+        document.getElementById("resultsDetail").innerHTML = detailHTML;
+      }
+
+      // Render review
+      function renderReview() {
+        document.getElementById("questionView").classList.remove("active");
+        document.getElementById("resultsView").classList.remove("active");
+        document.getElementById("reviewView").classList.add("active");
+
+        const results = calculateResults();
+        let reviewHTML = `<h3 style='margin-bottom: 20px; color: #1e3c72;'>Complete Review (${results.correct}/${results.total} Correct)</h3>`;
+
+        questions.forEach((q) => {
+          const userAnswer = userAnswers[q.id];
+          const isCorrect = userAnswer === q.answer;
+
+          reviewHTML += `
+            <div class="question-item" style="border-left: 5px solid ${isCorrect ? "#27ae60" : "#e74c3c"}">
+              <div class="question-item-text">Q${q.id}. ${q.q}</div>
+              <div class="question-item-answer">
+                <div class="your-answer">Your answer: ${userAnswer ? userAnswer : "(Not answered)"}</div>
+                <div class="correct-answer">Correct answer: ${q.answer}</div>
+              </div>
+            </div>
+          `;
+        });
+
+        document.getElementById("reviewList").innerHTML = reviewHTML;
+      }
+
+      // Event listeners
+      document.getElementById("prevBtn").addEventListener("click", () => {
+        if (currentIndex > 0) {
+          currentIndex--;
+          renderQuestion();
+        }
+      });
+
+      document.getElementById("nextBtn").addEventListener("click", () => {
+        if (currentIndex < questions.length - 1) {
+          currentIndex++;
+          renderQuestion();
+        } else {
+          renderResults();
+        }
+      });
+
+      document.getElementById("reviewBtn").addEventListener("click", renderReview);
+      document.getElementById("backBtn").addEventListener("click", renderResults);
+
+      document.getElementById("restartBtn").addEventListener("click", () => {
+        if (confirm("Start a new exam? Progress will be lost.")) {
+          userAnswers = {};
+          localStorage.removeItem(KEY);
+          currentIndex = 0;
+          renderQuestion();
+        }
+      });
+
+      document.getElementById("exportBtn").addEventListener("click", () => {
+        const results = calculateResults();
+        const exportData = {
+          course: "NSG 201 - Foundation of Nursing",
+          date: new Date().toISOString(),
+          score: results.percentage + "%",
+          correct: results.correct,
+          total: results.total,
+          answers: questions.map((q) => ({
+            id: q.id,
+            question: q.q,
+            userAnswer: userAnswers[q.id] || null,
+            correctAnswer: q.answer,
+            isCorrect: userAnswers[q.id] === q.answer,
+          })),
+        };
+
+        const blob = new Blob([JSON.stringify(exportData, null, 2)], {
+          type: "application/json",
+        });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `NSG201_exam_${new Date().toISOString().split("T")[0]}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      });
+
+      document.getElementById("clearBtn").addEventListener("click", () => {
+        if (confirm("Clear all answers? This cannot be undone.")) {
+          userAnswers = {};
+          localStorage.removeItem(KEY);
+          currentIndex = 0;
+          renderQuestion();
+        }
+      });
+
+      // Initialize
+      loadAnswers();
+      renderQuestion();
+    </script>
+  </body>
+</html>
